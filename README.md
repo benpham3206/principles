@@ -21,6 +21,7 @@ Use `principles`, the [skill map](skills/principles/SKILL.md), to choose what to
 ## Skills
 
 - Medium: `principles-visual`, `principles-sound`, `principles-motion`, `principles-touch`, `principles-language`, `principles-interaction`, `principles-information`, `principles-code`, `principles-machine`.
+- Bar: `principles-reference`, `principles-failures`.
 - Creation: `principles-design`, `principles-synthesize`, `principles-integrate`, `principles-ecosystem`, `principles-world`, `principles-distribute`.
 - Decisions: `principles-scope`, `principles-ground`, `principles-research`, `principles-method`, `principles-represent`, `principles-invert`, `principles-horizons`.
 - Evaluation: `principles-measure`, `principles-verify`, `principles-craft`, `principles-secure`, `principles-reliability`.
@@ -32,6 +33,8 @@ Use `principles`, the [skill map](skills/principles/SKILL.md), to choose what to
 Each skill names a principle, the failure it prevents, and a check. Simplification keeps useful distinctions, safety margins, accessibility, and intentional richness.
 
 Use `principles-scope` to deepen a task into a reviewable prompt through professional methods, primary material, and outside evidence. It stops before execution.
+
+Use `principles-reference` to name and measure the real work to match, and `principles-failures` to write numbered gates before building. Both save their result in the project.
 
 Use `principles-design` to choose an approach, `principles-refine` to revise an existing result toward its quality bar, and `principles-improve` for measured gains in a working thing.
 

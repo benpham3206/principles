@@ -26,6 +26,7 @@ Use `principles-method` to scale the work to its consequences. Load the skills t
 | Establish what is true | `principles-ground` for inference; `principles-research` for finding and synthesizing sources |
 | Define, collect, and compare measurements, and design experiments | `principles-measure` |
 | Diagnose a failure in use | `principles-lessons` for the timeline and causes; `principles-measure` for a baseline before trusting a signal; `principles-ground` for competing explanations |
+| Set the bar before making | `principles-reference` for the real work to match, measured; `principles-failures` for numbered gates written before the build |
 | Work in a medium | `principles-visual`, `principles-sound`, `principles-motion`, `principles-touch`, `principles-language`, `principles-interaction`, `principles-information`, `principles-code`, `principles-machine` |
 | Create and connect | `principles-design` for choosing an approach; `principles-synthesize` for new approaches; `principles-integrate` for joining parts and proving the whole works; `principles-ecosystem` for pieces others adopt and extend; `principles-world` for one coherent place; `principles-distribute` for reaching people |
 | Deepen a task brief before execution | `principles-scope` for professional methods, primary material, and outside validation; return a rewritten prompt for review |

@@ -11,7 +11,8 @@ In one line: Match a playbook, set the bar and the gates before you build, and p
 
 - First message: restate the goal, the definition of done, and the smallest change that meets it. Then proceed.
 - Pick the playbook below that matches the task. Copy its steps into your task list before any other item. A step you skip stays in the list with a one-line reason.
-- Anything a person will see, hear, hold, or rely on: write `reference.md` (`principles-reference`) and `failures.md` (`principles-failures`) before the first edit.
+- Anything a person will see, hear, or hold: write `reference.md` (`principles-reference`) and `failures.md` (`principles-failures`) before the first edit.
+- Code: every hazard or invariant the project's instructions state that the change touches gets a test that fails without it.
 - Every gate is reported as passed, failed, or not run, with its output. A stage that did not run is not a pass.
 - Visible or consequential work: a blind review with `review.md` in this folder, by a different model or person. Fix each finding or say why it stands.
 - Copy, docs, and reports state only what the work does.
@@ -26,7 +27,8 @@ Each lives at `playbooks/<file>` in this folder and ends with its Reply contract
 
 | Task | File |
 |---|---|
-| New or changed behavior, a screen, a page, a part, or text someone will use | `make.md` |
+| A screen, a page, a part, or text someone will see or use | `make.md` |
+| New or changed behavior in code with no new visual surface | `code.md` |
 | A defect in code, a part, a document, or a process | `fix.md` |
 | A read-only question | `answer.md` |
 | A rename, extraction, merge, or move with no change in behavior | `restructure.md` |

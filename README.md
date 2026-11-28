@@ -16,7 +16,7 @@ Set the goal -> Check assumptions -> Make -> Predict -> Test
 
 State what the work should do and who it serves. Check the assumptions that could change your approach. Make a small, complete version, predict how it will behave, and test that prediction against reality. Use the result to decide what to keep or change.
 
-Use `principles`, the [hub](skills/principles/SKILL.md), first. It opens with the non-negotiables, picks a playbook for the task (make, fix, answer, restructure, fork, measure, physical, long-run), each ending in a Reply contract, and inlines the core rules with the skill to read for each. It also holds the blind reviewer brief and the rules every delegate reads. It defines six axes: form, material, energy, observer, composition, and time. Each medium skill applies them; `principles-verify` checks the result.
+Use `principles`, the [hub](skills/principles/SKILL.md), first. It opens with the non-negotiables, picks a playbook for the task (make, code, fix, answer, restructure, fork, measure, physical, long-run), each ending in a Reply contract, and inlines the core rules with the skill to read for each. It also holds the blind reviewer brief and the rules every delegate reads. It defines six axes: form, material, energy, observer, composition, and time. Each medium skill applies them; `principles-verify` checks the result.
 
 ## Skills
 

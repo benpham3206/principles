@@ -1,6 +1,6 @@
 ### Make something people will use
 
-For new or changed behavior, a screen, a page, a part, or a piece of writing someone will use or judge.
+For a screen, a page, a part, or a piece of writing someone will see, use, or judge. For a code change with no new visual surface, use `code.md`.
 
 1. Name the person it serves and the one result they will notice.
 2. Write `reference.md` with `principles-reference`: the best real work at each property the result will be judged on, captured and measured. Write the default you would make without it.

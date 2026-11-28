@@ -12,7 +12,6 @@ In one line: Match a playbook, set the bar and the gates before you build, and p
 - First message: restate the goal, the definition of done, and the smallest change that meets it. Then proceed.
 - Pick the playbook below that matches the task. Copy its steps into your task list before any other item. A step you skip stays in the list with a one-line reason.
 - Anything a person will see, hear, hold, or rely on: write `reference.md` (`principles-reference`) and `failures.md` (`principles-failures`) before the first edit.
-- Do what the request needs and no more. A guard, validator, option, or test that no stated requirement or likely user action needs is scope: leave it out and list it under Not covered.
 - Every gate is reported as passed, failed, or not run, with its output. A stage that did not run is not a pass.
 - Visible or consequential work: a blind review with `review.md` in this folder, by a different model or person. Fix each finding or say why it stands.
 - Copy, docs, and reports state only what the work does.

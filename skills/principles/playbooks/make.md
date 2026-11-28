@@ -6,7 +6,7 @@ For new or changed behavior, a screen, a page, a part, or a piece of writing som
 2. Write `reference.md` with `principles-reference`: the best real work at each property the result will be judged on, captured and measured. Write the default you would make without it.
 3. Write `failures.md` with `principles-failures` before the first edit. Wire each offline gate into the verify command and watch it fail once.
 4. Name the shape and the interfaces it crosses: the data and its states for code, the load path for a part, the argument for prose. For a choice costly to reverse, compare two or three approaches first (`principles-design`).
-5. Remove what the change makes unnecessary before you add (`principles-simplify`). Add nothing the request does not need: no extra option, guard, or column.
+5. Remove what the change makes unnecessary before you add (`principles-simplify`).
 6. Build the smallest complete version in units that each end in a passing gate. Follow the medium skill for each surface.
 7. Put the result beside the reference at the same size, under the same conditions. Fix the largest unexplained difference first: structure, then hierarchy, then motion or timing, then detail.
 8. Get a blind review with `review.md`. Fix each finding or say why it stands.

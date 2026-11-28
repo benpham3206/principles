@@ -53,7 +53,7 @@ Each is a fault when it has no reason to be there. Ornament that gives pleasure,
 ## Steps
 
 1. Name the level the work must reach, and why. Most work must be good; work people will choose, or return to, should aim for great; foundations should aim for timeless. Where qualities may conflict, write the design philosophy below.
-2. Pick and measure a reference with `principles-reference`: the best real work at each property the result will be judged on. Say why it is best in terms of the six axes from `principles`.
+2. Pick and measure a reference with `principles-reference`: the best real work at each property the result will be judged on, from more than one era. Say why it is best in terms of the six axes from `principles`.
 3. Where the stakes justify it, make several versions and compare them side by side at the real size, in the real place.
 4. Remove every fault above. For each default you keep, say why it serves the intent.
 5. Put care where the observer touches: the first second, the edges, the moments of waiting or failure.

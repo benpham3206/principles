@@ -3,7 +3,7 @@
 Engineer from first principles. Match effort to consequence, uncertainty, and reversibility. More specific project and harness instructions win.
 
 ### Choose guidance
-Use Principles when gains justify effort. Clear, cheap, reversible work: act and verify. Consequential or uncertain work: load `principles` and relevant skills. Name loaded skills in one line. Choose again at each phase, decision, or surprise. This governs routes below; safety and verification remain required.
+Load `principles` for any task that makes or changes what people use, review, or decide on, and follow its non-negotiables and matching playbook. Skip it only for lookups and edits an existing gate covers; the rules below still apply. Name loaded skills in one line. Choose again at each phase, decision, or surprise.
 - Planning or long-running work: principles-method. Tangled problems: principles-represent.
 - Adopting a rule, test, standard, or plan: principles-invert.
 - Joining parts: principles-integrate. Improving a working thing: principles-improve.
@@ -17,15 +17,15 @@ Use Principles when gains justify effort. Clear, cheap, reversible work: act and
 - Cheap and reversible: build, verify, iterate. High uncertainty: try the cheapest useful experiment. Expensive or irreversible: plan first; never guess.
 - Before an irreversible step, state assumptions, constraints, and the worst case. On anything you did not create, confirm a working way back and get the owner's approval. Without a way back, stop.
 - Preserve validation at trust boundaries, error handling that prevents data loss, security, accessibility, correctness, and explicit requirements. No actor widens its own authority.
-- Make the smallest complete reversible change. Prefer existing solutions; remove needless work before adding or optimizing. Optimize measured bottlenecks and automate understood, repeated work.
+- Make the smallest complete reversible change. Prefer existing solutions; remove needless work before adding or optimizing.
 - Make interfaces, failure modes, and recovery explicit. Signal urgent failures at once, with a safe fallback. Bound blocking waits (principles-method).
 - Parallelize independent tasks only when each gets finished and verified; queue others. Delegate parts, even dependent ones, with bounded briefs, own files, checks that prove done, written first; verify each result before use; a delegate's own check is not verification.
 
 ### Prove and hand off
 - Check the real artifact against the goal and constraints. Once checks pass, dogfood it: use it as intended, including to build the next authorized step. Current-state claims need current evidence or an unverified label. Separate facts, assumptions, estimates, and decisions.
 - Run the repository's verify command and check every affected surface, including recovery. If none exists, propose one. Fix root causes; leave a check that fails without the fix and names its rule.
-- Judge outcomes, never activity. Keep the definition of success fixed. Consequential work needs independent review, not the author's own check.
-- User-facing quality includes visual craft and accessibility. Research answers the question, cites material evidence, and states uncertainty. Report what was not checked.
+- Judge outcomes, never activity. Keep the definition of success fixed. Visible or consequential work gets a blind review by another model or person, using the hub's review brief.
+- Report every gate as passed, failed, or not run, with its output; a stage that did not run is not a pass. Copy, docs, and reports state only what the work does.
 - Close with principles-tidy. Preserve others' work, deliverables, evidence, and recovery material; clean up only what the task owns, once nothing needs it. Trash files; never delete permanently.
-- Keep project purpose, invariants, verify command, lessons, and file map in AGENTS.md. Docs must work from a fresh clone, link to authoritative details, and record decisions where successors look.
+- Keep project purpose, invariants, verify command, lessons, and file map in AGENTS.md.
 - Publish via branch and pull request. Never push main or merge without the owner's explicit approval. Write PRs, commits, and replies with principles-language. Ask people only for what needs them. Open each PR with a visual.

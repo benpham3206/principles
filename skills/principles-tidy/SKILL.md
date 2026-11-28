@@ -33,7 +33,7 @@ Use manifests and lockfiles as the authority for exact versions. Keep documentat
 
 ## Architecture
 
-Trace the changed path from its entry point through module responsibilities, dependency direction, external boundaries, and stored state. Check failure and recovery paths where the change affects them. Compare those facts with the existing architecture notes, file map, and diagrams.
+Trace the changed path from its entry point through module responsibilities, dependency direction, external boundaries, and stored state. Check failure and recovery paths where the change affects them. Compare those facts with the existing architecture notes, file map, and diagrams. Docs must work from a fresh clone, link to authoritative details, and record decisions where successors look.
 
 Update the nearest authoritative document when a responsibility, interface, dependency, or operational assumption changed. Include the reason for a non-obvious boundary. Link to code or declarations for details that would otherwise drift. Create a small architecture note only when a durable fact has no suitable home. Resolve a disagreement from the implementation and evidence; mark intended future structure as a proposal.
 

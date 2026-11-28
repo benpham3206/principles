@@ -14,7 +14,7 @@ Write the list first. Skip it only when an existing gate already covers the chan
 ## Steps
 
 1. **Name the user and the result.** One sentence: who uses it, and what they must get.
-2. **List failures from the user's side.** Write what they would see, hear, or feel go wrong, in their words. Consider every row of the sweep below; gate the rows that can fail this work, and list the rest under Not covered.
+2. **List failures from the user's side.** Write what they would see, hear, or feel go wrong, in their words. Consider every row of the sweep below. Gate a failure only when this change could plausibly cause it for this user; list the rest under Not covered. Each gate costs a check to keep, so a defensive extra is scope, not rigor.
 3. **Give each failure a gate.** A number, a threshold, and a method: "first result within 1.5 s of launch, every run, from the saved trace", not "fast". Where the property is a judgment, the gate is a side-by-side comparison with the reference from `principles-reference`, and the difference that fails it.
 4. **Mark each gate's kind.** Offline: a command checks it. Live: it needs real hardware, real accounts, or real people. Review: a reviewer who sees only the artifact and the reference judges it.
 5. **Add the quiet faults.** These often pass self-checks and still ship:

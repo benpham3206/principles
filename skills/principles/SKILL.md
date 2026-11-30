@@ -1,21 +1,59 @@
 ---
 name: principles
-description: Choose principles for the task and use the six axes of made things. Use when starting a design, build, review, or decision, or when unsure which skill applies.
+description: The hub. Start here for any task that makes or changes something people use, review, or decide on. It holds the non-negotiables, the playbooks, and the map to every other skill.
 ---
 
 # Principles
 
-In one line: Set the goal, build the smallest complete version, test it against reality, and use axes where they matter.
+In one line: Match a playbook, set the bar and the gates before you build, and prove each gate on the real thing.
 
-Use this map to pick the skills the task needs and to examine each choice that is costly or hard to undo. The six axes apply across media; treat them as prompts, not a checklist. Consider an axis when it could change the result or its risks, then check consequential choices against reality.
+## Non-negotiables
 
-```
-Set the goal -> Check assumptions -> Make -> Predict -> Test
-     ^                                                  |
-     +--------------- Learn and revise <-----------------+
-```
+- First message: restate the goal, the definition of done, and the smallest change that meets it. Then proceed.
+- Pick the playbook below that matches the task. Copy its steps into your task list before any other item. A step you skip stays in the list with a one-line reason.
+- Anything a person will see, hear, or hold: write `reference.md` (`principles-reference`) and `failures.md` (`principles-failures`) before the first edit.
+- Code: every hazard or invariant the project's instructions state that the change touches gets a test that fails without it.
+- Every gate is reported as passed, failed, or not run, with its output. A stage that did not run is not a pass.
+- Visible or consequential work: a blind review with `review.md` in this folder, by a different model or person. Fix each finding or say why it stands.
+- Copy, docs, and reports state only what the work does.
+- Every delegate reads `worker.md` in this folder first.
+- A fork that a short, authorized run can settle: run it instead of asking. Ask only about preference, values, authority, or a step that cannot be undone.
+- Stop before a step that cannot be undone, on anything you did not create: deleting data, publishing, sending under someone's name, spending, merging, rewriting shared history. Proceed only on the owner's yes for that step.
+- End with the playbook's Reply.
 
-Use `principles-method` to scale the work to its consequences. Load the skills the task needs.
+## Playbooks
+
+Each lives at `playbooks/<file>` in this folder and ends with its Reply contract.
+
+| Task | File |
+|---|---|
+| A screen, a page, a part, or text someone will see or use | `make.md` |
+| New or changed behavior in code with no new visual surface | `code.md` |
+| A defect in code, a part, a document, or a process | `fix.md` |
+| A read-only question | `answer.md` |
+| A rename, extraction, merge, or move with no change in behavior | `restructure.md` |
+| A choice an experiment can settle | `fork.md` |
+| Something slow, heavy, costly, unreliable, or inaccurate, including a model | `measure.md` |
+| A mechanism, load-bearing part, or anything a body touches | `physical.md` |
+| The person steps away, or the work has several phases: add to the playbook above | `long-run.md` |
+
+## Rules
+
+Each names when it applies, the rule, and the skill to read in full when you apply it. Name a rule in your reply only if you read its skill and it changed a choice.
+
+- **Before logic.** Name the data shape and its states first; make invalid states unrepresentable (`principles-code`).
+- **Before pixels, sound, or a part.** Measure the reference; build against its numbers, not memory (`principles-reference`).
+- **Before the first edit.** Write the failures as gates a run can fail (`principles-failures`).
+- **Adding to a system.** Delete what the change makes unnecessary first (`principles-simplify`).
+- **Debugging.** Fix the first state that should not exist, not where the symptom showed (`principles-lessons`).
+- **A number you measured.** State runs, spread, and what limits it before trusting it (`principles-measure`).
+- **Joining parts.** Check units, frames, timing, and failure at every interface (`principles-integrate`).
+- **Outside input, secrets, or power.** Treat what crosses a boundary as hostile; no actor widens its own authority (`principles-secure`).
+- **A rule, test, or plan you adopt.** Name the case where its opposite wins (`principles-invert`).
+- **A claim.** Label it measured, observed, inferred, or guessed (`principles-ground`).
+- **Before done.** Check the real artifact, not a report about it (`principles-verify`).
+- **Every visible choice.** Each color, effect, word, and part has a job you can name; a default you keep has a reason (`principles-craft`).
+- **Anything that cannot be undone.** Have a tried way back first. A loss that cannot be undone ends every later gain.
 
 ## Choose a skill
 
@@ -26,6 +64,7 @@ Use `principles-method` to scale the work to its consequences. Load the skills t
 | Establish what is true | `principles-ground` for inference; `principles-research` for finding and synthesizing sources |
 | Define, collect, and compare measurements, and design experiments | `principles-measure` |
 | Diagnose a failure in use | `principles-lessons` for the timeline and causes; `principles-measure` for a baseline before trusting a signal; `principles-ground` for competing explanations |
+| Set the bar before making | `principles-reference` for the real work to match, measured; `principles-failures` for numbered gates written before the build |
 | Work in a medium | `principles-visual`, `principles-sound`, `principles-motion`, `principles-touch`, `principles-language`, `principles-interaction`, `principles-information`, `principles-code`, `principles-machine` |
 | Create and connect | `principles-design` for choosing an approach; `principles-synthesize` for new approaches; `principles-integrate` for joining parts and proving the whole works; `principles-ecosystem` for pieces others adopt and extend; `principles-world` for one coherent place; `principles-distribute` for reaching people |
 | Deepen a task brief before execution | `principles-scope` for professional methods, primary material, and outside validation; return a rewritten prompt for review |
@@ -37,6 +76,8 @@ Use `principles-method` to scale the work to its consequences. Load the skills t
 
 ## The six axes
 
+A lookup for the medium skills. Each medium skill applies these six; use an axis when it can change the result.
+
 | Axis | The question | Visual | Sound | Language | Interaction | Code | Machine |
 |---|---|---|---|---|---|---|---|
 | **Form** | What shape does it take? | shape, scale, proportion | pitch, interval, envelope | word, sentence length | targets, affordances | types, interfaces | geometry, tolerance, fit |
@@ -46,28 +87,4 @@ Use `principles-method` to scale the work to its consequences. Load the skills t
 | **Composition** | How are the parts arranged? | hierarchy, spacing, balance | arrangement, mix | structure, order | flow, information architecture | modules, coupling, data flow | assembly, load paths, interfaces |
 | **Time** | How does it change? | motion, transition | rhythm, tempo, decay | pacing, narrative order | sequence, undo, learning | lifecycle, concurrency, versions | wear, fatigue, maintenance |
 
-The columns are examples; every medium skill applies the same six axes. Choose an axis on purpose when it can affect the result. On the other axes, keep a well-tested default.
-
-## Using the axes
-
-1. State intent in one sentence: the purpose, the observer, and the one constraint that binds hardest. If you cannot, run `principles-method` first. When several observers need different things, such as a user, an operator, and an outside maker, say which wins.
-2. Load the medium skill. Consider each axis; explain choices that could change the result or its risks.
-3. Make the smallest complete version. Address each axis that can change the result before polishing.
-4. Use `principles-verify` at the depth that `principles-method` sets for the task's consequence. Use `principles-refine` to fix the most important gap first.
-
-Done means the work meets its intent and `principles-verify` finds no material issue. State the choices and remaining gaps that matter to the result.
-
-## Shared principles
-
-- **Contrast** carries meaning. Perception detects difference, not absolute level. When everything is emphasized, nothing is.
-- **Hierarchy** puts one thing first. The observer should know where to start within a second.
-- **Proportion** beats size. Relationships between parts read before the parts do.
-- **Consistency** builds a language. Break it only to say something.
-- **Subtraction** finds the work. Remove parts until removing more would break a stated requirement. Margin and redundancy that guard against failure are requirements.
-- **No ruin.** A loss that cannot be undone ends every later gain. Before an irreversible act, have a way back that has been tried.
-- **Constraint** creates form. A limit chosen early forces a coherent design; a limit met late forces a patch.
-- **The observer completes the work.** Design for their real position, knowledge, attention, and body.
-- **Craft lives in the details nobody asked for.** The observer feels them without naming them. Spend that care in proportion to the consequences.
-- **Time is an axis.** Everything is met in sequence, changes, and wears.
-- **Repetition changes value.** Judge each moment at the frequency it recurs. Friction compounds and novelty fades by the hundredth meeting.
-- **Ground truth lives outside language.** Measure, test, or simulate before you believe a description, your own included.
+Pairs with: `principles-method`, `principles-verify`.

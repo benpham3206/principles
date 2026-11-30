@@ -16,11 +16,12 @@ Set the goal -> Check assumptions -> Make -> Predict -> Test
 
 State what the work should do and who it serves. Check the assumptions that could change your approach. Make a small, complete version, predict how it will behave, and test that prediction against reality. Use the result to decide what to keep or change.
 
-Use `principles`, the [skill map](skills/principles/SKILL.md), to choose what to load next. It defines six axes: form, material, energy, observer, composition, and time. Each medium skill applies them; `principles-verify` checks the result. Load only what the task needs.
+Use `principles`, the [hub](skills/principles/SKILL.md), first. It opens with the non-negotiables, picks a playbook for the task (make, code, fix, answer, restructure, fork, measure, physical, long-run), each ending in a Reply contract, and inlines the core rules with the skill to read for each. It also holds the blind reviewer brief and the rules every delegate reads. It defines six axes: form, material, energy, observer, composition, and time. Each medium skill applies them; `principles-verify` checks the result.
 
 ## Skills
 
 - Medium: `principles-visual`, `principles-sound`, `principles-motion`, `principles-touch`, `principles-language`, `principles-interaction`, `principles-information`, `principles-code`, `principles-machine`.
+- Bar: `principles-reference`, `principles-failures`.
 - Creation: `principles-design`, `principles-synthesize`, `principles-integrate`, `principles-ecosystem`, `principles-world`, `principles-distribute`.
 - Decisions: `principles-scope`, `principles-ground`, `principles-research`, `principles-method`, `principles-represent`, `principles-invert`, `principles-horizons`.
 - Evaluation: `principles-measure`, `principles-verify`, `principles-craft`, `principles-secure`, `principles-reliability`.
@@ -33,13 +34,15 @@ Each skill names a principle, the failure it prevents, and a check. Simplificati
 
 Use `principles-scope` to deepen a task into a reviewable prompt through professional methods, primary material, and outside evidence. It stops before execution.
 
+Use `principles-reference` to name and measure the real work to match, and `principles-failures` to write numbered gates before building. Both save their result in the project.
+
 Use `principles-design` to choose an approach, `principles-refine` to revise an existing result toward its quality bar, and `principles-improve` for measured gains in a working thing.
 
 Use `principles-measure` for measurements in software and physical work. It defines the quantity, method, references, uncertainty, and comparison; `principles-ground` handles what to infer from the evidence.
 
 Use `principles-research` to frame a source search, trace claims to evidence, and synthesize a cited answer with explicit gaps. It covers gathering and reporting evidence; `principles-ground` owns inference and the decision to learn more.
 
-Start `/principles-mode` to run one task from the first message to the hand-off. It restates the goal, follows a primary playbook (answer a question, fix a fault, make something new, restructure, settle a fork by experiment, or improve a measure) with a long-run overlay for unattended work, and gives the basis for each material claim. Agents do not start it on their own.
+Start `/principles-mode` to run one task to its hand-off without check-ins. It follows the hub's non-negotiables and playbooks, and opens no one-way door without the owner's yes. Agents do not start it on their own.
 
 `principles-verify` checks every reachable state of a small model with `check_states.py`, a standard library script in its folder. It reports the shortest path to each broken rule and draws a Mermaid statechart.
 

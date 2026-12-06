@@ -143,7 +143,7 @@ class TestInstall(Fixture):
 class TestFreshMachine(unittest.TestCase):
     """Rule: install works on a machine without agent-hooks. Runs the real installer in a blank home."""
 
-    def test_installs_skills_and_policy_into_a_blank_home(self) -> None:
+    def test_installs_skills_into_a_blank_home(self) -> None:
         import shutil
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -151,7 +151,7 @@ class TestFreshMachine(unittest.TestCase):
         repo = Path(__file__).resolve().parent
         clone = home / ".agents" / "skill-repos" / "benpham3206__principles"
         shutil.copytree(repo / "skills", clone / "skills")
-        for name in ("install.py", "harnesses.py", "policy.md"):
+        for name in ("install.py", "harnesses.py"):
             shutil.copy2(repo / name, clone / name)
         (home / ".codex").mkdir()  # harnesses as a fresh install leaves them: no skills folder, no rules
         (home / ".cursor").mkdir()
@@ -164,207 +164,10 @@ class TestFreshMachine(unittest.TestCase):
         self.assertIn("harnesses.py", done.stdout)
         for harness in (".codex", ".cursor"):
             self.assertTrue((home / harness / "skills" / "principles-verify" / "SKILL.md").is_file(), harness)
-        for codex in (".codex", ".codex-school"):
-            self.assertIn("## Engineering policy", (home / codex / "AGENTS.md").read_text(encoding="utf-8"))
-        self.assertIn("## Engineering policy",
-                      (home / ".cursor" / "rules" / "managed-engineering-policy.mdc").read_text(encoding="utf-8"))
         self.assertFalse((home / ".claude").exists())
         again = subprocess.run([sys.executable, str(clone / "install.py"), "--check"], env=env,
                                capture_output=True, text=True, timeout=300)
         self.assertEqual(again.returncode, 0, again.stdout + again.stderr)
-
-
-REAL_FANOUT = install.FANOUT
-POLICY_FANOUT = install.BUILTIN
-
-
-class TestPolicy(Fixture):
-    """Run policy through the installer and the built-in harness map's file I/O, in a temp home."""
-
-    fanout = POLICY_FANOUT
-
-    def setUp(self) -> None:
-        super().setUp()
-        (self.clone / "policy.md").write_text("rule one\n")
-        (self.home / ".codex").mkdir()
-        self.codex = self.home / ".codex" / "AGENTS.md"
-        self.own_text = ("# My rules\nKeep caf\u00e9 text.\n\n"
-                         "<!-- BEGIN other-rule -->\nkeep this block\n<!-- END other-rule -->\n")
-        self.codex.write_text(self.own_text, encoding="utf-8")
-        self.hermes = self.home / ".hermes" / "skills" / "software-development" / "hermes-execution-todo"
-        for folder in (".claude", ".grok/rules", ".cursor/rules", ".kiro/steering"):
-            (self.home / folder).mkdir(parents=True)
-        (self.hermes / "references").mkdir(parents=True)
-        (self.hermes / "SKILL.md").write_text("# My Hermes skill\n")
-        with mock.patch.object(install, "FANOUT", self.fanout):
-            fo = install.load_fanout()
-        fo.HOME = self.home  # instruction_targets reads HOME at call time: keep every write in the temp home
-        for patch in (mock.patch.object(install, "load_fanout", return_value=fo),
-                      mock.patch.object(install, "HERMES", self.hermes)):
-            patch.start()
-            self.addCleanup(patch.stop)
-
-    def test_check_reports_drift_and_writes_nothing(self) -> None:
-        before = {p.relative_to(self.home): p.read_bytes() if p.is_file() else None
-                  for p in self.home.rglob("*")}
-        self.assertGreater(install.policy(check=True), 0)
-        self.assertEqual({p.relative_to(self.home): p.read_bytes() if p.is_file() else None
-                          for p in self.home.rglob("*")}, before)
-
-    def test_writes_block_keeps_own_text_then_check_is_clean(self) -> None:
-        install.policy(check=False)
-        block = ("<!-- BEGIN managed-engineering-policy (managed by propagate-across-harnesses; edit "
-                 "~/.agents/skill-repos/benpham3206__principles/policy.md, then rerun) -->\n"
-                 "rule one\n<!-- END managed-engineering-policy -->\n")
-        self.assertEqual(self.codex.read_text(encoding="utf-8"), self.own_text + "\n" + block)
-        before = {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in self.home.rglob("*") if p.is_file()}
-        self.assertEqual(install.policy(check=True), 0)
-        install.policy(check=False)
-        self.assertEqual({p: (p.read_bytes(), p.stat().st_mtime_ns)
-                          for p in self.home.rglob("*") if p.is_file()}, before)
-
-    def test_rerun_replaces_the_block_in_place(self) -> None:
-        install.policy(check=False)
-        original = self.codex.read_text(encoding="utf-8") + "\n# My footer\nKeep this too.\n"
-        self.codex.write_text(original, encoding="utf-8")
-        body = "rule two: literal \\1 and \\path\nnext line"
-        (self.clone / "policy.md").write_text(body + "\n")
-        self.assertGreater(install.policy(check=True), 0)
-        self.assertEqual(self.codex.read_text(encoding="utf-8"), original)
-        install.policy(check=False)
-        text = self.codex.read_text(encoding="utf-8")
-        self.assertEqual(text.count("BEGIN managed-engineering-policy"), 1)
-        self.assertEqual(text, original.replace("rule one", body))
-        self.assertEqual(install.policy(check=True), 0)
-
-    def test_grok_rules_folder_gets_its_own_file(self) -> None:
-        install.policy(check=False)
-        self.assertIn("rule one", (self.home / ".grok" / "rules" / "managed-engineering-policy.md").read_text())
-
-    def test_present_harnesses_get_headers_and_hermes_pointer(self) -> None:
-        install.policy(check=False)
-        cursor = (self.home / ".cursor/rules/managed-engineering-policy.mdc").read_text()
-        self.assertTrue(cursor.startswith("---\ndescription: Engineering policy from principles\nalwaysApply: true\n---\n"))
-        kiro = (self.home / ".kiro/steering/engineering-policy.md").read_text()
-        self.assertTrue(kiro.startswith("---\ntitle: Engineering policy from principles\ninclusion: always\n---\n"))
-        for text in (cursor, kiro, (self.hermes / "references/engineering-policy.md").read_text()):
-            self.assertIn("rule one", text)
-        pointer = (self.hermes / "SKILL.md").read_text()
-        self.assertTrue(pointer.startswith("# My Hermes skill\n"))
-        self.assertIn(install.HERMES_POINTER, pointer)
-
-    def test_absent_harnesses_stay_absent(self) -> None:
-        install.policy(check=False)
-        for path in (".grok/AGENTS.md", ".config", "FABLE", ".kimi", ".gemini", ".copilot"):
-            with self.subTest(path=path):
-                self.assertFalse((self.home / path).exists())
-
-    def test_present_harness_without_an_instruction_file_gets_one(self) -> None:
-        install.policy(check=False)
-        self.assertIn("rule one", (self.home / ".claude" / "CLAUDE.md").read_text(encoding="utf-8"))
-
-    def test_present_harness_without_its_rules_folder_gets_it(self) -> None:
-        (self.home / ".cursor" / "rules").rmdir()
-        self.assertGreater(install.policy(check=True), 0)
-        self.assertFalse((self.home / ".cursor" / "rules").exists())
-        install.policy(check=False)
-        self.assertIn("rule one", (self.home / ".cursor/rules/managed-engineering-policy.mdc").read_text())
-        self.assertEqual(install.policy(check=True), 0)
-
-    def test_duplicate_blocks_refuse_without_changing_the_file(self) -> None:
-        install.policy(check=False)
-        duplicate = self.codex.read_text(encoding="utf-8") * 2
-        self.codex.write_text(duplicate, encoding="utf-8")
-        for check in (True, False):
-            with self.subTest(check=check), self.assertRaises(ValueError):
-                install.policy(check=check)
-            self.assertEqual(self.codex.read_text(encoding="utf-8"), duplicate)
-
-    def test_migrates_legacy_blocks_and_filenames_without_losing_content(self) -> None:
-        legacy = ("<!-- BEGIN ben-engineering-policy (managed) -->\nold rule\n"
-                  "<!-- END ben-engineering-policy -->\n")
-        self.codex.write_text(self.own_text + legacy + "footer\n", encoding="utf-8")
-        paths = [(self.home / ".cursor/rules/ben-engineering-policy.mdc",
-                  self.home / ".cursor/rules/managed-engineering-policy.mdc"),
-                 (self.home / ".grok/rules/ben-engineering-policy.md",
-                  self.home / ".grok/rules/managed-engineering-policy.md")]
-        header = ("---\ndescription: Engineering policy from principles (Ben fleet)\n"
-                  "alwaysApply: true\n---\n")
-        for old, new in paths:
-            old.write_text((header if old.suffix == ".mdc" else "") + "user prefix\n" + legacy + "user suffix\n", encoding="utf-8")
-        before = {p: p.read_bytes() for p in self.home.rglob("*") if p.is_file()}
-        self.assertGreater(install.policy(check=True), 0)
-        self.assertEqual({p: p.read_bytes() for p in self.home.rglob("*") if p.is_file()}, before)
-        install.policy(check=False)
-        for old, new in paths:
-            self.assertFalse(old.exists())
-            text = new.read_text(encoding="utf-8")
-            self.assertTrue(text.startswith((header.replace(" (Ben fleet)", "") if new.suffix == ".mdc" else "") + "user prefix\n"))
-            self.assertTrue(text.endswith("user suffix\n"))
-            self.assertEqual(text.count("BEGIN managed-engineering-policy"), 1)
-            self.assertNotIn("ben-engineering-policy", text)
-        text = self.codex.read_text(encoding="utf-8")
-        self.assertTrue(text.startswith(self.own_text))
-        self.assertTrue(text.endswith("footer\n"))
-        self.assertNotIn("ben-engineering-policy", text)
-        self.assertEqual(install.policy(check=True), 0)
-
-    def test_mixed_legacy_and_current_blocks_become_one(self) -> None:
-        install.policy(check=False)
-        text = self.codex.read_text(encoding="utf-8")
-        legacy = ("<!-- BEGIN ben-engineering-policy (managed) -->\nold\n"
-                  "<!-- END ben-engineering-policy -->")
-        self.codex.write_text(text + legacy + "\nkeep footer\n", encoding="utf-8")
-        install.policy(check=False)
-        result = self.codex.read_text(encoding="utf-8")
-        self.assertEqual(result.count("BEGIN managed-engineering-policy"), 1)
-        self.assertNotIn("ben-engineering-policy", result)
-        self.assertTrue(result.endswith("\nkeep footer\n"))
-
-    def test_conflicting_legacy_filename_is_preserved(self) -> None:
-        install.policy(check=False)
-        old = self.home / ".cursor/rules/ben-engineering-policy.mdc"
-        old.write_text("user content", encoding="utf-8")
-        for check in (True, False):
-            with self.assertRaises(ValueError):
-                install.policy(check=check)
-            self.assertEqual(old.read_text(encoding="utf-8"), "user content")
-
-    def test_overlapping_policy_blocks_refuse_without_changing_content(self) -> None:
-        text = ("<!-- BEGIN ben-engineering-policy (managed) -->\n"
-                "<!-- BEGIN managed-engineering-policy (managed) -->\n"
-                "<!-- END ben-engineering-policy -->\n"
-                "<!-- END managed-engineering-policy -->\n")
-        self.codex.write_text(text, encoding="utf-8")
-        for check in (True, False):
-            with self.assertRaises(ValueError):
-                install.policy(check=check)
-            self.assertEqual(self.codex.read_text(encoding="utf-8"), text)
-
-    def test_legacy_description_in_user_text_is_preserved(self) -> None:
-        quote = "description: Engineering policy from principles (Ben fleet)\n"
-        self.codex.write_text(self.own_text + quote, encoding="utf-8")
-        cursor = self.home / ".cursor/rules/ben-engineering-policy.mdc"
-        cursor.write_text("# User notes\n" + quote, encoding="utf-8")
-        install.policy(check=False)
-        self.assertIn(quote, self.codex.read_text(encoding="utf-8"))
-        self.assertIn(quote, cursor.with_name("managed-engineering-policy.mdc").read_text(encoding="utf-8"))
-
-    def test_missing_policy_is_skipped(self) -> None:
-        (self.clone / "policy.md").unlink()
-        before = {p.relative_to(self.home): p.read_bytes() if p.is_file() else None
-                  for p in self.home.rglob("*")}
-        self.assertEqual(install.policy(check=True), 0)
-        self.assertEqual(install.policy(check=False), 0)
-        self.assertEqual({p.relative_to(self.home): p.read_bytes() if p.is_file() else None
-                          for p in self.home.rglob("*")}, before)
-
-
-@unittest.skipUnless(REAL_FANOUT.is_file(), "optional integration: agent-hooks fanout.py is not installed")
-class TestPolicyRealFanout(TestPolicy):
-    """Keep the same policy contract checked against installed agent-hooks when present."""
-
-    fanout = REAL_FANOUT
 
 
 def sh(cwd: Path, *args: str) -> str:

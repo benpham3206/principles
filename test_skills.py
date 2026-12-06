@@ -399,9 +399,9 @@ class TestRepo(unittest.TestCase):
                   for e in stock_errors(md.read_text(encoding="utf-8"))]
         self.assertEqual(errors, [])
 
-    def test_skills_and_policy_are_self_contained(self) -> None:
-        # AGENTS.md, Self-contained: skills and policy.md link to nothing outside the family.
-        files = [d / "SKILL.md" for d in skill_dirs()] + [ROOT / "policy.md"]
+    def test_skills_are_self_contained(self) -> None:
+        # AGENTS.md, Self-contained: skills link to nothing outside the family.
+        files = [d / "SKILL.md" for d in skill_dirs()]
         errors = [f"{f}: {e}" for f in files for e in link_errors(f.read_text(encoding="utf-8"))]
         self.assertEqual(errors, [])
 
@@ -427,12 +427,6 @@ class TestRepo(unittest.TestCase):
         errors += [f"{p}: no test_{p.stem}.py at the repository root" for p in scripts
                    if not (ROOT / f"test_{p.stem}.py").is_file()]
         self.assertEqual(errors, [])
-
-    def test_policy_stays_short(self) -> None:
-        text = (ROOT / "policy.md").read_text(encoding="utf-8")
-        lines = text.splitlines()
-        self.assertLessEqual(len(lines), 50, "policy.md loads in every session; keep it to 50 lines or fewer")
-        self.assertLessEqual(len(text.split()), 550, "policy.md loads in every session; keep it to 550 words or fewer")
 
 
 if __name__ == "__main__":

@@ -14,8 +14,7 @@ by agent-hooks' fanout.py when installed, else by the built-in harness map in ha
 new skill needs a new link. Pulls are fast-forward only: a clone with local commits or edits
 refuses and is reported, never overwritten. A link that points elsewhere is a conflict and
 is never replaced. When a skill is renamed or removed, the links this installer made for it
-are pruned (only links, never folders). policy.md is written as one managed block into every
-harness instruction file present, replaced in place on each run. Same script
+are pruned (only links, never folders). Same script
 on Windows and macOS, Python 3.9 or later.
 """
 
@@ -38,15 +37,7 @@ AGENT_SKILLS = HOME / ".agents" / "skills"
 FANOUT = AGENT_SKILLS / "propagate-across-harnesses" / "fanout.py"
 BUILTIN = Path(__file__).resolve().parent / "harnesses.py"
 REMOTE = HOME / ".agents" / "hooks" / "remote.py"
-# The always-on policy. The local renderer migrates blocks from the previous installer.
-POLICY = "policy.md"
-POLICY_TAG = "engineering-policy"
-POLICY_TITLE = "Engineering policy from principles"
-HERMES = HOME / ".hermes" / "skills" / "software-development" / "hermes-execution-todo"
-HERMES_POINTER = ("**Engineering policy:** load `references/engineering-policy.md`, the managed copy of "
-                  "principles' `policy.md`. Fast path for cheap reversible work: build, verify, iterate.")
 WIN = sys.platform.startswith("win")
-CREATE_IF_MISSING = {"claude-code", "codex", "kimi", "gemini", "copilot"}
 # Generic SSH aliases supported by remote.py (same guard, same logs). Remote updates
 # fast-forward with git before running install.py, so older clones update too.
 FLEET = ("mac", "windows")
@@ -291,31 +282,6 @@ def harness_folders(folders: list[Path], check: bool) -> int:
     return len(missing)
 
 
-def policy(check: bool) -> int:
-    """Write policy.md as one managed block into every harness instruction file. Returns drift."""
-    src = CLONE / POLICY
-    if not src.is_file():
-        print(f"skip     no {POLICY} in {CLONE}")
-        return 0
-    fo = load_fanout()
-    body = src.read_text(encoding="utf-8").strip()
-    source = f"~/.agents/skill-repos/benpham3206__principles/{POLICY}"
-    # An installed harness gets its instruction file even when it has none yet. Grok is left out: it
-    # reads the policy from ~/.grok/rules, and a second copy in ~/.grok/AGENTS.md would double it.
-    targets = [(h, p, "" if head is None and h in CREATE_IF_MISSING else head)
-               for h, p, head in fo.instruction_targets(POLICY_TAG, POLICY_TITLE)]
-    # Installed agent-hooks may still supply legacy names and Cursor frontmatter.
-    targets = [(h, p.with_name(f"managed-{POLICY_TAG}.mdc") if h == "cursor" else p,
-                f"---\ndescription: {POLICY_TITLE}\nalwaysApply: true\n---\n\n" if h == "cursor" else head)
-               for h, p, head in targets]
-    targets.append(("grok-rules", HOME / ".grok" / "rules" / f"managed-{POLICY_TAG}.md", ""))
-    targets.append(("hermes", HERMES / "references" / "engineering-policy.md", ""))
-    made = harness_folders([p.parent for h, p, _ in targets if h not in ("canonical", "hermes")], check)
-    from harnesses import install_rule
-    drift = (made if check else 0) + install_rule(POLICY_TAG, body, source, targets, check)
-    return drift + install_rule(POLICY_TAG, HERMES_POINTER, source, [("hermes", HERMES / "SKILL.md", None)], check)
-
-
 def harness_dirs() -> list[Path]:
     """The harness skill folders fanout.py links into, read from fanout.py itself."""
     return [Path(d) for d in getattr(load_fanout(), "SKILL_DIRS", [])]
@@ -429,9 +395,7 @@ def install(check: bool) -> int:
     for path in prune(names, check):
         print(f"{'stale' if check else 'pruned':<8} {path} (link to a skill the repo no longer has)")
         worst = worst or (1 if check else 0)
-    if policy(check):
-        worst = 1
-    print(f"{'checked' if check else 'installed'} {len(names)} skills and {POLICY}: {'drift' if worst else 'ok'}")
+    print(f"{'checked' if check else 'installed'} {len(names)} skills: {'drift' if worst else 'ok'}")
     return worst
 
 

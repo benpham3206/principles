@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Every route in the Choose a skill map and the policy's Choose guidance reaches a real
+"""Every route in the Choose a skill map reaches a real
 skill folder, and every skill folder is reached (routing_model.py, run by check_states.py).
 
-The live map and policy must pass; each known-bad routing must fail on the rule it breaks.
+The live map must pass; each known-bad routing must fail on the rule it breaks.
 """
 
 from __future__ import annotations
@@ -37,14 +37,8 @@ def check_routes(tasks: list, skills: set) -> tuple[int, str]:
 
 
 class TestLiveRouting(unittest.TestCase):
-    def test_live_map_and_policy_hold(self) -> None:
+    def test_live_map_holds(self) -> None:
         code, out = check(ROOT / "routing_model.py")
-        self.assertEqual(code, 0, out)
-
-    def test_map_alone_reaches_every_skill(self) -> None:
-        # The map is the hub an agent reads; a skill reached only through policy.md is a map gap.
-        tasks, skills = rm.live()
-        code, out = check_routes([t for t in tasks if t[0] == "map"], skills)
         self.assertEqual(code, 0, out)
 
 
@@ -61,7 +55,7 @@ class TestBrokenRouting(unittest.TestCase):
         self.assert_breaks(GOOD + [("map", "Do c", [("", "principles-c")])], SKILLS, "Named skill exists")
 
     def test_task_with_no_skill_breaks(self) -> None:
-        self.assert_breaks(GOOD + [("policy", "Do nothing", [])], SKILLS, "Every task reaches a skill")
+        self.assert_breaks(GOOD + [("map", "Do nothing", [])], SKILLS, "Every task reaches a skill")
 
     def test_undeclared_overlap_breaks(self) -> None:
         self.assert_breaks(GOOD + [("map", "Do a again", [("", "principles-a")])], SKILLS,
@@ -88,11 +82,6 @@ class TestExtract(unittest.TestCase):
     def test_map_row_without_a_skill_is_an_error(self) -> None:
         with self.assertRaises(ValueError):
             rm.map_tasks("## Choose a skill\n\n| Task | Skills |\n|---|---|\n| Do a | nothing named |\n")
-
-    def test_policy_route_without_a_skill_is_an_error(self) -> None:
-        mapped = [(rm.MEDIUM_ROW, [("", "principles-a")])]
-        with self.assertRaises(ValueError):
-            rm.policy_tasks("### Choose guidance\n- Joining parts: ask someone.\n", mapped)
 
 
 if __name__ == "__main__":

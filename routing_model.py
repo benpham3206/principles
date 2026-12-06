@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""The routing map and the policy, read as a model for check_states.py.
+"""The routing map, read as a model for check_states.py.
 
     python3 skills/principles-verify/check_states.py routing_model.py --out DIR
 
-An agent picks a task from the Choose a skill table in skills/principles/SKILL.md or
-from the Choose guidance list in policy.md, then loads a skill named for it. The search
+An agent picks a task from the Choose a skill table in skills/principles/SKILL.md,
+then loads a skill named for it. The search
 checks that every task reaches a skill, every named skill has a folder, a skill claimed
 by two map rows is a declared overlap, and every skill folder is reached on some path.
 Axes are prompts inside a medium skill, not a load step, so they are not modeled.
@@ -18,9 +18,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 HUB = "principles"
 ALLOWED_OVERLAPS = {"principles-craft", "principles-ground", "principles-lessons", "principles-measure"}
-MEDIUM = "the medium skill"
-MEDIUM_ROW = "Work in a medium"
-POLICY_ROUTE = re.compile(r"(.+): (principles-[a-z-]+|the medium skill)\.")
 
 
 def map_tasks(text: str) -> list:
@@ -43,24 +40,9 @@ def map_tasks(text: str) -> list:
     return tasks
 
 
-def policy_tasks(text: str, mapped: list) -> list:
-    """(task, [("", skill)]) for each route in the Choose guidance list of policy.md."""
-    section = text.split("### Choose guidance", 1)[1].split("\n### ", 1)[0]
-    medium = next(c for t, c in mapped if t == MEDIUM_ROW)
-    tasks = []
-    for bullet in (l[2:] for l in section.splitlines() if l.startswith("- ")):
-        for sentence in re.split(r"(?<=\.)\s+", bullet.strip()):
-            m = POLICY_ROUTE.fullmatch(sentence)
-            if not m:
-                raise ValueError(f"policy route is not 'Task: skill.': {sentence!r}")
-            tasks.append((m[1], medium if m[2] == MEDIUM else [("", m[2])]))
-    return tasks
-
-
 def live() -> tuple:
     mapped = map_tasks((ROOT / "skills" / HUB / "SKILL.md").read_text(encoding="utf-8"))
-    policy = policy_tasks((ROOT / "policy.md").read_text(encoding="utf-8"), mapped)
-    tasks = [("map", t, c) for t, c in mapped] + [("policy", t, c) for t, c in policy]
+    tasks = [("map", t, c) for t, c in mapped]
     skills = {p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md")}
     return tasks, skills
 
